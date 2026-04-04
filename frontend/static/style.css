@@ -1,0 +1,221 @@
+/* ================================================
+   University Certificate System - Stylesheet
+   Simple CSS kept beginner-friendly on purpose
+================================================ */
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f0f0f0;
+    margin: 0;
+    padding: 20px;
+}
+
+/* Default container used for forms (register, login, apply) */
+.container {
+    background-color: white;
+    width: 420px;
+    margin: 40px auto;
+    padding: 30px;
+    border: 1px solid #cccccc;
+    border-radius: 6px;
+}
+
+/* Wider container for dashboard and admin pages (has a table) */
+.container.wide {
+    width: 880px;
+}
+
+h1 {
+    color: #333333;
+    font-size: 20px;
+    margin-bottom: 4px;
+}
+
+h2 {
+    color: #555555;
+    font-size: 16px;
+    margin-bottom: 18px;
+}
+
+/* Form labels */
+label {
+    display: block;
+    margin-top: 14px;
+    margin-bottom: 5px;
+    font-weight: bold;
+    font-size: 14px;
+    color: #333333;
+}
+
+/* Text inputs and dropdowns */
+input[type="text"],
+input[type="email"],
+input[type="password"],
+select {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid #aaaaaa;
+    border-radius: 4px;
+    font-size: 14px;
+    box-sizing: border-box;
+}
+
+/* Submit buttons */
+button[type="submit"] {
+    background-color: #336699;
+    color: white;
+    padding: 9px 20px;
+    border: none;
+    border-radius: 4px;
+    font-size: 14px;
+    cursor: pointer;
+    margin-top: 16px;
+}
+
+button[type="submit"]:hover {
+    background-color: #254f7a;
+}
+
+/* Red error message box */
+.error {
+    color: red;
+    background-color: #ffe6e6;
+    border: 1px solid red;
+    border-radius: 4px;
+    padding: 8px 10px;
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+/* Grey hint text (used on admin login page) */
+.hint {
+    color: #888888;
+    font-size: 13px;
+    margin-top: 12px;
+}
+
+/* Normal paragraph text and links */
+p {
+    font-size: 14px;
+    margin-top: 14px;
+}
+
+a {
+    color: #336699;
+}
+
+hr {
+    border: none;
+    border-top: 1px solid #dddddd;
+    margin: 18px 0;
+}
+
+/* Top bar: name on the left, logout on the right */
+.top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+/* Red logout button */
+.logout-btn {
+    background-color: #cc3333;
+    color: white;
+    padding: 7px 14px;
+    text-decoration: none;
+    border-radius: 4px;
+    font-size: 13px;
+}
+
+.logout-btn:hover {
+    background-color: #aa2222;
+}
+
+/* Green apply button on dashboard */
+.apply-btn {
+    display: inline-block;
+    background-color: #2e7d32;
+    color: white;
+    padding: 8px 16px;
+    text-decoration: none;
+    border-radius: 4px;
+    font-size: 14px;
+    margin-bottom: 18px;
+}
+
+.apply-btn:hover {
+    background-color: #1b5e20;
+}
+
+/* Table styles */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+    font-size: 14px;
+}
+
+table th {
+    background-color: #336699;
+    color: white;
+    padding: 10px 12px;
+    text-align: left;
+}
+
+table td {
+    padding: 9px 12px;
+    border-bottom: 1px solid #dddddd;
+    vertical-align: middle;
+}
+
+table tr:hover {
+    background-color: #f7f7f7;
+}
+
+/* Status badge colours */
+.status-progress {
+    background-color: #fff3cd;
+    color: #856404;
+    padding: 3px 9px;
+    border-radius: 4px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.status-approved {
+    background-color: #cce5ff;
+    color: #004085;
+    padding: 3px 9px;
+    border-radius: 4px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.status-ready {
+    background-color: #d4edda;
+    color: #155724;
+    padding: 3px 9px;
+    border-radius: 4px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+/* Make the update form inside the table sit inline */
+table td form {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+table td form select {
+    width: auto;
+    font-size: 13px;
+    padding: 5px 8px;
+}
+
+table td form button {
+    margin-top: 0;
+    padding: 5px 12px;
+    font-size: 13px;
+}

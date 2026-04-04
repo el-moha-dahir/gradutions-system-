@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login - Certificate System</title>
+    <!-- Fixed: was /static/styles.css (missing file), now correctly /static/style.css -->
+    <link rel="stylesheet" href="/static/style.css">
+    <style>
+        body {
+            background: linear-gradient(135deg, #1a2a4a 0%, #2d4a7a 50%, #1a3a6a 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            margin: 0;
+        }
+        .admin-login-wrapper { width: 100%; max-width: 420px; }
+        .admin-badge {
+            display: flex; align-items: center; justify-content: center;
+            gap: 10px; margin-bottom: 20px;
+        }
+        .admin-badge .shield-icon {
+            width: 48px; height: 48px;
+            background: rgba(255,255,255,0.15);
+            border-radius: 50%; display: flex;
+            align-items: center; justify-content: center;
+            font-size: 22px; border: 2px solid rgba(255,255,255,0.3);
+        }
+        .admin-badge .badge-text {
+            color: rgba(255,255,255,0.9); font-size: 13px;
+            font-family: Arial, sans-serif; text-transform: uppercase;
+            letter-spacing: 2px; font-weight: bold;
+        }
+        .admin-card {
+            background: #ffffff; border-radius: 16px;
+            padding: 40px 36px 32px;
+            box-shadow: 0 24px 60px rgba(0,0,0,0.35);
+        }
+        .admin-card h1 { font-size: 24px; color: #1a2a4a; margin: 0 0 6px 0; font-weight: 700; }
+        .admin-card .subtitle { color: #888; font-size: 13px; margin: 0 0 28px 0; font-family: Arial, sans-serif; }
+        .error-box {
+            display: flex; align-items: center; gap: 10px;
+            background: #fff2f2; border: 1px solid #ffcccc;
+            border-left: 4px solid #cc3333; border-radius: 8px;
+            padding: 12px 14px; margin-bottom: 20px;
+            color: #cc3333; font-size: 13px; font-family: Arial, sans-serif;
+        }
+        .field-group { margin-bottom: 18px; }
+        .field-group label {
+            display: block; font-size: 12px; font-weight: 700;
+            color: #555; text-transform: uppercase; letter-spacing: 0.8px;
+            margin-bottom: 8px; font-family: Arial, sans-serif;
+        }
+        .field-group .input-wrap { position: relative; }
+        .field-group .input-icon {
+            position: absolute; left: 13px; top: 50%;
+            transform: translateY(-50%); font-size: 15px;
+            color: #aaa; pointer-events: none;
+        }
+        .field-group input {
+            width: 100%; padding: 11px 14px 11px 40px;
+            border: 1.5px solid #dde2ef; border-radius: 8px;
+            font-size: 14px; color: #1a2a4a; background: #f8f9fc;
+            box-sizing: border-box; transition: border-color 0.2s, box-shadow 0.2s;
+            font-family: Arial, sans-serif; outline: none;
+        }
+        .field-group input:focus {
+            border-color: #336699; background: #fff;
+            box-shadow: 0 0 0 3px rgba(51,102,153,0.12);
+        }
+        .btn-admin {
+            width: 100%; padding: 13px;
+            background: linear-gradient(135deg, #1a2a4a 0%, #336699 100%);
+            color: white; border: none; border-radius: 8px;
+            font-size: 15px; font-weight: 700; cursor: pointer;
+            margin-top: 8px; letter-spacing: 0.5px;
+            transition: opacity 0.2s, transform 0.1s; font-family: Arial, sans-serif;
+        }
+        .btn-admin:hover { opacity: 0.92; transform: translateY(-1px); }
+        .btn-admin:active { transform: translateY(0); }
+        .hint-box {
+            background: #f0f5ff; border: 1px solid #c7d9f5;
+            border-radius: 8px; padding: 12px 14px; margin-top: 20px;
+            font-family: Arial, sans-serif;
+        }
+        .hint-box .hint-label {
+            font-size: 11px; text-transform: uppercase; letter-spacing: 1px;
+            color: #6a85b0; font-weight: bold; margin-bottom: 6px;
+        }
+        .hint-box .hint-creds { display: flex; gap: 18px; font-size: 13px; color: #2d4a7a; }
+        .back-link {
+            display: block; text-align: center; margin-top: 22px;
+            font-size: 13px; color: rgba(255,255,255,0.75);
+            text-decoration: none; font-family: Arial, sans-serif; transition: color 0.2s;
+        }
+        .back-link:hover { color: #fff; }
+        .back-link::before { content: "\2190 "; }
+    </style>
+</head>
+<body>
+    <div class="admin-login-wrapper">
+
+        <div class="admin-badge">
+            <div class="shield-icon">&#128737;</div>
+            <div class="badge-text">Admin Portal</div>
+        </div>
+
+        <div class="admin-card">
+            <h1>Admin Login</h1>
+            <p class="subtitle">University Certificate Management System</p>
+
+            {% if error %}
+            <div class="error-box">
+                <span>&#9888;</span>
+                <span>{{ error }}</span>
+            </div>
+            {% endif %}
+
+            <form method="POST" action="/admin/login">
+
+                <div class="field-group">
+                    <label>Username</label>
+                    <div class="input-wrap">
+                        <span class="input-icon">&#128100;</span>
+                        <input type="text" name="username" placeholder="Enter admin username" required autocomplete="username">
+                    </div>
+                </div>
+
+                <div class="field-group">
+                    <label>Password</label>
+                    <div class="input-wrap">
+                        <span class="input-icon">&#128274;</span>
+                        <input type="password" name="password" placeholder="Enter admin password" required autocomplete="current-password">
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-admin">Sign In as Admin</button>
+
+            </form>
+
+            <div class="hint-box">
+                
+        
+            </div>
+
+        </div>
+
+        <a href="/login" class="back-link">Back to Student Login</a>
+
+    </div>
+</body>
+</html>

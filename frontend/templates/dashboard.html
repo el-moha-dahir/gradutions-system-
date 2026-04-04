@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard - Certificate System</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+    <div class="container wide">
+
+        <!-- Top bar with welcome message and logout link -->
+        <div class="top-bar">
+            <h1>Welcome, {{ student.name }}</h1>
+            <!-- This link goes to Flask backend route /logout -->
+            <a href="/logout" class="logout-btn">Logout</a>
+        </div>
+
+        <h2>My Certificate Requests</h2>
+
+        <!-- This link goes to Flask backend route /apply -->
+        <a href="/apply" class="apply-btn">+ Apply for New Certificate</a>
+
+        <!-- Show a table if the student has made requests -->
+        {% if requests %}
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Request ID</th>
+                        <th>Certificate Type</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Jinja2 loop - goes through each request and shows a row -->
+                    {% for req in requests %}
+                        <tr>
+                            <td>#{{ req.id }}</td>
+                            <td>{{ req.certificate_type }}</td>
+                            <td>
+                                <!-- Change colour depending on status -->
+                                {% if req.status == "In Progress" %}
+                                    <span class="status-progress">{{ req.status }}</span>
+                                {% elif req.status == "Approved" %}
+                                    <span class="status-approved">{{ req.status }}</span>
+                                {% elif req.status == "Ready" %}
+                                    <span class="status-ready">{{ req.status }}</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+
+        {% else %}
+            <p>You have not applied for any certificates yet.</p>
+        {% endif %}
+
+    </div>
+
+</body>
+</html>

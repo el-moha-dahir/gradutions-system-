@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Apply - Certificate System</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+    <div class="container">
+
+        <h1>Apply for a Certificate</h1>
+
+        <!-- Form sends POST to Flask backend route /apply -->
+        <form method="POST" action="/apply">
+
+            <label>Certificate Type:</label>
+            <select name="certificate_type">
+                <option value="Transcript">Transcript</option>
+                <option value="Enrollment Letter">Enrollment Letter</option>
+                <option value="Completion Certificate">Completion Certificate</option>
+                <option value="Good Standing Letter">Good Standing Letter</option>
+            </select>
+
+            <button type="submit">Submit Application</button>
+
+        </form>
+
+        <p><a href="/dashboard">Back to Dashboard</a></p>
+
+    </div>
+
+</body>
+</html>
